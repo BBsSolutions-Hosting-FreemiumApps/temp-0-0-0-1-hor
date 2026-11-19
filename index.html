@@ -114,10 +114,16 @@
     <section class="section" id="diensten" data-section="services">
       <div class="container">
         <h2 class="section__title">Diensten</h2>
-        <div class="cards">
+        <div class="cards cards--carousel" tabindex="0" role="region" aria-label="Diensten, horizontaal scrollbaar">
           <article class="card">
             <h3 class="card__title">[Dienst 1]</h3>
             <p class="card__text">[Korte omschrijving van deze dienst, twee tot drie zinnen.]</p>
+            <p><button class="btn btn--primary" type="button" data-dialog-open="dienst-1">Meer over [Dienst 1]</button></p>
+            <dialog class="modal" id="dienst-1">
+              <h3 class="modal__title">[Dienst 1]</h3>
+              <p class="modal__text">[Verdiepende tekst over deze dienst, uitsluitend aanvulling: de kaarttekst blijft zelfstandig leesbaar, ook zonder JavaScript.]</p>
+              <button class="btn btn--primary modal__close" type="button" data-dialog-close>Sluiten</button>
+            </dialog>
           </article>
           <article class="card">
             <h3 class="card__title">[Dienst 2]</h3>
@@ -128,19 +134,15 @@
             <p class="card__text">[Korte omschrijving van deze dienst, twee tot drie zinnen.]</p>
           </article>
         </div>
-        <!-- Optionele varianten volgens AGENTS.md (commentaar laten staan tot een opdrachtgever ze vraagt):
-        Horizontale carousel: vervang in de rij hierboven class="cards" door
-        class="cards cards--carousel" en voeg aan die rij toe:
-        tabindex="0" role="region" aria-label="Diensten, horizontaal scrollbaar".
-
-        Detail-pop-up per kaart (alléén samen met een verbeteringsscript in /js/, zie AGENTS.md):
-        <button class="btn btn--primary" type="button" data-dialog-open="dienst-1">Meer over [Dienst 1]</button>
-        <dialog class="modal" id="dienst-1">
-          <h3 class="modal__title">[Dienst 1]</h3>
-          <p class="modal__text">[Verdiepende tekst, alleen aanvulling op de kaarttekst.]</p>
-          <button class="btn btn--primary modal__close" type="button" data-dialog-close>Sluiten</button>
-        </dialog>
-        -->
+        <!-- Testversie temp-0001-hor: beide patronen uit AGENTS.md zijn hier ACTIEF
+        om ze te beoordelen, met placeholders zoals de standaard voorschrijft.
+        - De dienstenrij draait als horizontale carousel (.cards--carousel:
+        pure CSS, swipe/scroll-snap, toetsenbordfocus op de rij zelf).
+        - Voor [Dienst 1] opent een native dialog (.modal) via js/dialog.js;
+        zonder JavaScript blijft de kaarttekst zelfstandig leesbaar.
+        In de moeder-template (temp-0001) blijven beide patronen optie,
+        zoals beschreven in AGENTS.md, sectie Horizontale carrousels en
+        detail-pop-ups. -->
       </div>
     </section>
 
@@ -215,6 +217,8 @@
     </div>
   </footer>
   <!-- footer:end -->
+
+  <script src="js/dialog.js" defer></script>
 
 </body>
 </html>
